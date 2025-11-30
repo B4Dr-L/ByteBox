@@ -1,0 +1,67 @@
+package com.example.bytebox.components
+
+import android.util.Log
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.example.bytebox.data.Product
+import com.example.bytebox.ui.theme.*
+
+@Composable
+fun ProductCard(product: Product, onClick : () -> Unit) {
+    Card(
+        modifier = Modifier
+            .width(160.dp)
+            .clickable { onClick() },
+        colors = CardDefaults.cardColors(
+            containerColor = ByteBoxBackGround
+        )
+    ) {
+        Column(modifier = Modifier) {
+            Image(
+                painter = painterResource(id = product.imageRes),
+                contentDescription = product.name,
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier.size(200.dp)
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = "${product.price} DH",
+                style = MaterialTheme.typography.bodyMedium,
+                color = ByteBoxText,
+                fontFamily = SpaceGroteskFontFamily,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = product.name,
+                style = MaterialTheme.typography.bodyLarge,
+                color = ByteBoxText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = product.shortdesc,
+                style = MaterialTheme.typography.bodyMedium,
+                color = ByteBoxLabel,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
