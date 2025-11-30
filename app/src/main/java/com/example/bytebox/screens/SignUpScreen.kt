@@ -18,6 +18,7 @@ import androidx.navigation.NavController
 import com.example.bytebox.R
 import com.example.bytebox.navigation.Screen
 import com.example.bytebox.ui.theme.*
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun SignUpScreen(navController: NavController) {
@@ -45,7 +46,7 @@ fun SignUpScreen(navController: NavController) {
             verticalArrangement = Arrangement.Top
         ) {
             Text(
-                text = "Sign Up",
+                text = stringResource(R.string.signup_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = ByteBoxText,
                 fontFamily = SpaceGroteskFontFamily,
@@ -58,7 +59,7 @@ fun SignUpScreen(navController: NavController) {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Name", fontFamily = SpaceGroteskFontFamily) },
+                label = { Text(stringResource(R.string.label_name), fontFamily = SpaceGroteskFontFamily) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,
                 colors = OutlinedTextFieldDefaults.colors(
@@ -80,7 +81,7 @@ fun SignUpScreen(navController: NavController) {
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("Email", fontFamily = SpaceGroteskFontFamily) },
+                label = { Text(stringResource(R.string.label_email), fontFamily = SpaceGroteskFontFamily) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,
                 colors = OutlinedTextFieldDefaults.colors(
@@ -101,7 +102,7 @@ fun SignUpScreen(navController: NavController) {
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("Password", fontFamily = SpaceGroteskFontFamily) },
+                label = { Text(stringResource(R.string.label_password), fontFamily = SpaceGroteskFontFamily) },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,
@@ -133,7 +134,7 @@ fun SignUpScreen(navController: NavController) {
                 shape = MaterialTheme.shapes.small
             ) {
                 Text(
-                    text = "Sign Up",
+                    text = stringResource(R.string.signup_button),
                     fontSize = 18.sp,
                     fontFamily = SpaceGroteskFontFamily,
                     fontWeight = FontWeight.Bold,

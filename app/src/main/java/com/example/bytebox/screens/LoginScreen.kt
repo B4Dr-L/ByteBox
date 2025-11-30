@@ -19,6 +19,7 @@ import androidx.navigation.NavController
 import com.example.bytebox.R
 import com.example.bytebox.navigation.Screen
 import com.example.bytebox.ui.theme.*
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun LoginScreen(navController: NavController) {
@@ -45,7 +46,7 @@ fun LoginScreen(navController: NavController) {
             verticalArrangement = Arrangement.Top
         ) {
             Text(
-                text = "Log in",
+                text = stringResource(R.string.login_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = ByteBoxText,
                 fontFamily = SpaceGroteskFontFamily,
@@ -58,7 +59,7 @@ fun LoginScreen(navController: NavController) {
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("Email", fontFamily = SpaceGroteskFontFamily) },
+                label = { Text(stringResource(R.string.label_email), fontFamily = SpaceGroteskFontFamily) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,
                 colors = OutlinedTextFieldDefaults.colors(
@@ -80,7 +81,7 @@ fun LoginScreen(navController: NavController) {
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("Password", fontFamily = SpaceGroteskFontFamily) },
+                label = { Text(stringResource(R.string.label_password), fontFamily = SpaceGroteskFontFamily) },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,
@@ -100,7 +101,7 @@ fun LoginScreen(navController: NavController) {
             Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 TextButton(onClick = { /*...*/ }) {
                     Text(
-                        text = "Forgot Password?",
+                        text = stringResource(R.string.login_forgot_password),
                         color = ByteBoxButton,
                         fontSize = 12.sp,
                         fontFamily = SpaceGroteskFontFamily
@@ -123,7 +124,7 @@ fun LoginScreen(navController: NavController) {
                 shape = MaterialTheme.shapes.small
             ) {
                 Text(
-                    text = "Log In",
+                    text = stringResource(R.string.login_button),
                     fontSize = 18.sp,
                     fontFamily = SpaceGroteskFontFamily,
                     fontWeight = FontWeight.Bold,
@@ -135,12 +136,12 @@ fun LoginScreen(navController: NavController) {
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "Don't have an account? ",
+                    text = stringResource(R.string.login_no_account_prompt),
                     color = ByteBoxLabel,
                     fontFamily = SpaceGroteskFontFamily
                 )
                 Text(
-                    text = "Sign Up",
+                    text = stringResource(R.string.login_signup_link),
                     color = ByteBoxButton,
                     fontWeight = FontWeight.Bold,
                     fontFamily = SpaceGroteskFontFamily,

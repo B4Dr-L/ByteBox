@@ -15,15 +15,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
 import com.example.bytebox.data.CartManager
 import com.example.bytebox.data.ProductDataSource
 import com.example.bytebox.navigation.Screen
 import com.example.bytebox.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.example.bytebox.R
 
 @Composable
 fun DetailScreen(navController: NavController, productId: Int) {
@@ -85,7 +85,7 @@ fun DetailScreen(navController: NavController, productId: Int) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${product.price} DH",
+                            text = stringResource(R.string.price_with_currency, product.price),
                             style = MaterialTheme.typography.titleLarge,
                             color = ByteBoxText,
                             fontFamily = SpaceGroteskFontFamily,
@@ -93,7 +93,7 @@ fun DetailScreen(navController: NavController, productId: Int) {
                         )
 
                         Text(
-                            text = if (product.inStock) "In Stock" else "Unavilable",
+                            text = if (product.inStock) stringResource(R.string.stock_in_stock) else stringResource(R.string.stock_unavailable),
                             style = MaterialTheme.typography.titleLarge,
                             color = if (product.inStock) ByteBoxButton else Color.Red,
                             fontFamily = SpaceGroteskFontFamily,
@@ -104,7 +104,7 @@ fun DetailScreen(navController: NavController, productId: Int) {
                     Spacer(modifier = Modifier.height(24.dp))
 
                     Text(
-                        text = "Description",
+                        text = stringResource(R.string.detail_description_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = ByteBoxText,
                         fontFamily = SpaceGroteskFontFamily,
@@ -114,7 +114,7 @@ fun DetailScreen(navController: NavController, productId: Int) {
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = product.description ?: "No detailed description available.",
+                        text = product.description ?: stringResource(R.string.detail_no_description),
                         style = MaterialTheme.typography.bodyLarge,
                         color = ByteBoxText,
                         fontFamily = SpaceGroteskFontFamily,
@@ -128,7 +128,7 @@ fun DetailScreen(navController: NavController, productId: Int) {
                     onClick = {
                         CartManager.addToCart(product)
                         navController.navigate(Screen.Cart.route)
-                              },
+                    },
                     colors = ButtonDefaults.buttonColors(containerColor = ByteBoxButton),
                     shape = MaterialTheme.shapes.extraSmall,
                     modifier = Modifier
@@ -138,7 +138,7 @@ fun DetailScreen(navController: NavController, productId: Int) {
                         .height(50.dp)
                 ) {
                     Text(
-                        text = "Add to Cart",
+                        text = stringResource(R.string.detail_add_to_cart),
                         fontFamily = SpaceGroteskFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
@@ -153,7 +153,7 @@ fun DetailScreen(navController: NavController, productId: Int) {
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "Product not found",
+                text = stringResource(R.string.detail_product_not_found),
                 color = ByteBoxText,
                 style = MaterialTheme.typography.headlineLarge,
                 fontFamily = SpaceGroteskFontFamily,

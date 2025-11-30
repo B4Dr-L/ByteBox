@@ -24,6 +24,7 @@ import com.example.bytebox.ui.theme.ByteBoxBackGround
 import com.example.bytebox.ui.theme.ByteBoxButton
 import com.example.bytebox.ui.theme.ByteBoxText
 import com.example.bytebox.ui.theme.SpaceGroteskFontFamily
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun WelcomeScreen(navController: NavController) {
@@ -50,7 +51,7 @@ fun WelcomeScreen(navController: NavController) {
         ) {
             Spacer(modifier = Modifier.height(150.dp))
             Text(
-                text = "Build. Code. Create.",
+                text = stringResource(R.string.welcome_slogan),
                 style = MaterialTheme.typography.headlineMedium,
                 color = ByteBoxText,
                 fontFamily = SpaceGroteskFontFamily,
@@ -69,7 +70,7 @@ fun WelcomeScreen(navController: NavController) {
                 shape = MaterialTheme.shapes.small
             ) {
                 Text(
-                    text = "Get Started",
+                    text = stringResource(R.string.welcome_get_started),
                     fontSize = 18.sp,
                     fontFamily = SpaceGroteskFontFamily,
                     fontWeight = FontWeight.Bold,

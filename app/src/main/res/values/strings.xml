@@ -1,3 +1,40 @@
 <resources>
     <string name="app_name">ByteBox</string>
+
+    <string name="nav_products">Products</string>
+    <string name="nav_cart">Cart</string>
+    <string name="back_arrow_desc">Back</string>
+
+    <string name="price_with_currency">%1$s DH</string>
+
+    <string name="cart_empty_message">Your cart is empty</string>
+    <string name="cart_subtotal">Subtotal</string>
+    <string name="cart_shipping">Shipping</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_checkout">Checkout</string>
+    <string name="cart_remove_desc">Remove</string>
+    <string name="cart_add_desc">Add</string>
+    <string name="cart_qty_format">Qty: %1$d</string>
+
+    <string name="stock_in_stock">In Stock</string>
+    <string name="stock_unavailable">Unavailable</string>
+    <string name="detail_description_title">Description</string>
+    <string name="detail_no_description">No detailed description available.</string>
+    <string name="detail_add_to_cart">Add to Cart</string>
+    <string name="detail_product_not_found">Product not found</string>
+
+    <string name="login_title">Log in</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="login_forgot_password">Forgot Password?</string>
+    <string name="login_button">Log In</string>
+    <string name="login_no_account_prompt">"Don\'t have an account? "</string>
+    <string name="login_signup_link">Sign Up</string>
+
+    <string name="signup_title">Sign Up</string>
+    <string name="label_name">Name</string>
+    <string name="signup_button">Sign Up</string>
+
+    <string name="welcome_slogan">Build. Code. Create.</string>
+    <string name="welcome_get_started">Get Started</string>
 </resources>

@@ -13,6 +13,8 @@ import com.example.bytebox.navigation.Screen
 import com.example.bytebox.ui.theme.ByteBoxNavBar
 import com.example.bytebox.ui.theme.ByteBoxLabel
 import com.example.bytebox.ui.theme.ByteBoxText
+import androidx.compose.ui.res.stringResource
+import com.example.bytebox.R
 
 @Composable
 fun BottomNavigationBar(navController: NavController) {
@@ -21,11 +23,11 @@ fun BottomNavigationBar(navController: NavController) {
 
     val navigationItems = listOf(
         NavigationItem(
-            title = "Products",
+            title = stringResource(R.string.nav_products),
             icon = Icons.AutoMirrored.Filled.List,
             route = Screen.Home.route),
         NavigationItem(
-            title = "Cart",
+            title = stringResource(R.string.nav_cart),
             icon = Icons.Default.ShoppingCart,
             route = Screen.Cart.route)
     )

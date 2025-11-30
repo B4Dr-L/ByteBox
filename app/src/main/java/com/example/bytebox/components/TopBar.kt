@@ -8,6 +8,8 @@ import androidx.navigation.NavController
 import com.example.bytebox.ui.theme.ByteBoxBackGround
 import com.example.bytebox.ui.theme.ByteBoxText
 import com.example.bytebox.ui.theme.SpaceGroteskFontFamily
+import androidx.compose.ui.res.stringResource
+import com.example.bytebox.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,7 +25,7 @@ fun TopBar(
                 color = ByteBoxText,
                 style = MaterialTheme.typography.titleLarge,
                 fontFamily = SpaceGroteskFontFamily,
-                )
+            )
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = ByteBoxBackGround
@@ -35,7 +37,7 @@ fun TopBar(
                 }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.back_arrow_desc),
                         tint = ByteBoxText
                     )
                 }

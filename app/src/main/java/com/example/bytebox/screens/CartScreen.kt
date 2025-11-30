@@ -16,11 +16,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.bytebox.R
 import com.example.bytebox.data.CartItem
 import com.example.bytebox.data.CartManager
 import com.example.bytebox.ui.theme.*
@@ -39,7 +41,7 @@ fun CartScreen(navController: NavController) {
     ) {
         if (cartItems.isEmpty()) {
             Text(
-                text = "Your cart is empty",
+                text = stringResource(R.string.cart_empty_message),
                 color = ByteBoxLabel,
                 fontFamily = SpaceGroteskFontFamily,
                 modifier = Modifier.align(Alignment.Center)
@@ -58,11 +60,11 @@ fun CartScreen(navController: NavController) {
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                SummaryRow("Subtotal", subtotal)
+                SummaryRow(stringResource(R.string.cart_subtotal), subtotal)
                 Spacer(modifier = Modifier.height(32.dp))
-                SummaryRow("Shipping", shipping)
+                SummaryRow(stringResource(R.string.cart_shipping), shipping)
                 Spacer(modifier = Modifier.height(32.dp))
-                SummaryRow("Total", total)
+                SummaryRow(stringResource(R.string.cart_total), total)
 
                 Spacer(modifier = Modifier.height(80.dp))
             }
@@ -77,7 +79,7 @@ fun CartScreen(navController: NavController) {
                     .padding(16.dp)
                     .height(50.dp)
             ) {
-                Text("Checkout", fontFamily = SpaceGroteskFontFamily, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text(stringResource(R.string.cart_checkout), fontFamily = SpaceGroteskFontFamily, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             }
         }
     }
@@ -121,11 +123,11 @@ fun CartRow(item: CartItem) {
                     modifier = Modifier.size(24.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(containerColor = ByteBoxNavBar)
                 ) {
-                    Icon(Icons.Default.Remove, "Remove", tint = ByteBoxLabel, modifier = Modifier.size(14.dp))
+                    Icon(Icons.Default.Remove, stringResource(R.string.cart_remove_desc), tint = ByteBoxLabel, modifier = Modifier.size(14.dp))
                 }
 
                 Text(
-                    text = "Qty: ${item.quantity}",
+                    text = stringResource(R.string.cart_qty_format, item.quantity),
                     color = ByteBoxLabel,
                     fontFamily = SpaceGroteskFontFamily,
                     fontSize = 14.sp,
@@ -137,12 +139,12 @@ fun CartRow(item: CartItem) {
                     modifier = Modifier.size(24.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(containerColor = ByteBoxNavBar)
                 ) {
-                    Icon(Icons.Default.Add, "Add", tint = ByteBoxLabel, modifier = Modifier.size(14.dp))
+                    Icon(Icons.Default.Add, stringResource(R.string.cart_add_desc), tint = ByteBoxLabel, modifier = Modifier.size(14.dp))
                 }
             }
         }
         Text(
-            text = String.format("%,.2f",item.product.price * item.quantity) +" DH",
+            text = stringResource(R.string.price_with_currency, String.format("%,.2f",item.product.price * item.quantity)),
             color = ByteBoxText,
             fontFamily = SpaceGroteskFontFamily,
             fontWeight = FontWeight.Normal,
@@ -158,6 +160,6 @@ fun SummaryRow(label: String, amount: Double) {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(text = label, color = ByteBoxText, fontFamily = SpaceGroteskFontFamily, fontSize = 16.sp)
-        Text(text = String.format("%,.2f", amount) + " DH", color = ByteBoxText, fontFamily = SpaceGroteskFontFamily, fontSize = 16.sp)
+        Text(text = stringResource(R.string.price_with_currency, String.format("%,.2f", amount)), color = ByteBoxText, fontFamily = SpaceGroteskFontFamily, fontSize = 16.sp)
     }
 }

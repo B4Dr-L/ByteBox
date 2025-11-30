@@ -1,6 +1,5 @@
 package com.example.bytebox.components
 
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -14,6 +13,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.bytebox.data.Product
 import com.example.bytebox.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.example.bytebox.R
 
 @Composable
 fun ProductCard(product: Product, onClick : () -> Unit) {
@@ -36,7 +37,7 @@ fun ProductCard(product: Product, onClick : () -> Unit) {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "${product.price} DH",
+                text = stringResource(R.string.price_with_currency, product.price),
                 style = MaterialTheme.typography.bodyMedium,
                 color = ByteBoxText,
                 fontFamily = SpaceGroteskFontFamily,
