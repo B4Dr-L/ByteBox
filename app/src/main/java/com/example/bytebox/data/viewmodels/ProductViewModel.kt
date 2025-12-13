@@ -1,4 +1,4 @@
-package com.example.bytebox.viewmodel
+package com.example.bytebox.data.viewmodels
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -10,7 +10,7 @@ import com.example.bytebox.data.local.ByteBoxDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class MainViewModel(application: Application) : AndroidViewModel(application) {
+class ProductViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository: ByteBoxRepository
     val products = MutableLiveData<List<Product>>()
@@ -19,7 +19,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val dao = ByteBoxDatabase.getDatabase(application).dao()
         repository = ByteBoxRepository(dao)
 
-        // Fetch data immediately upon creation
+        // Charger les produits au lancement de l'application
         getProducts()
     }
 

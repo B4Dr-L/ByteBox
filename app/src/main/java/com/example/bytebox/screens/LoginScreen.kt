@@ -6,25 +6,51 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.bytebox.R
+import com.example.bytebox.data.viewmodels.UserViewModel
 import com.example.bytebox.navigation.Screen
 import com.example.bytebox.ui.theme.*
-import androidx.compose.ui.res.stringResource
 
 @Composable
-fun LoginScreen(navController: NavController) {
+fun LoginScreen(navController: NavController, userViewModel: UserViewModel) {
+    // États pour les champs de saisie
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+
+    // Utilisateur connecté actuel (null si déconnecté)
+    val user by userViewModel.loggedInUser.observeAsState()
+
+    // États pour gérer les erreurs d'affichage
+    var emptyFieldsError by remember { mutableStateOf(false) }
+    val isLoginError by userViewModel.isError.observeAsState(initial = false)
+
+    // Réinitialiser l'état d'erreur à l'entrée de l'écran
+    LaunchedEffect(Unit) {
+        userViewModel.isError.value = false
+    }
+
+    // Observer si l'utilisateur est connecté, puis naviguer vers Home
+    LaunchedEffect(user) {
+        if (user != null) {
+            navController.navigate(Screen.Home.route) {
+                popUpTo(Screen.Welcome.route) { inclusive = true }
+            }
+            userViewModel.loggedInUser.value = null
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -53,15 +79,19 @@ fun LoginScreen(navController: NavController) {
                 fontWeight = FontWeight.Bold
             )
 
-
             Spacer(modifier = Modifier.height(32.dp))
 
+            // Email:
             OutlinedTextField(
                 value = email,
-                onValueChange = { email = it },
+                onValueChange = {
+                    email = it
+                    if (it.isNotBlank()) emptyFieldsError = false
+                },
                 label = { Text(stringResource(R.string.label_email), fontFamily = SpaceGroteskFontFamily) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,
+                isError = emptyFieldsError && email.isBlank(),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = ByteBoxText,
                     unfocusedTextColor = ByteBoxText,
@@ -71,20 +101,26 @@ fun LoginScreen(navController: NavController) {
                     focusedBorderColor = ByteBoxOutline,
                     focusedLabelColor = ByteBoxLabel,
                     unfocusedLabelColor = ByteBoxLabel,
-                    cursorColor = ByteBoxButton
+                    cursorColor = ByteBoxButton,
+                    errorContainerColor = ByteBoxNavBar,
+                    errorBorderColor = Color.Red
                 )
             )
 
-
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Password:
             OutlinedTextField(
                 value = password,
-                onValueChange = { password = it },
+                onValueChange = {
+                    password = it
+                    if (it.isNotBlank()) emptyFieldsError = false
+                },
                 label = { Text(stringResource(R.string.label_password), fontFamily = SpaceGroteskFontFamily) },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.small,
+                isError = emptyFieldsError && password.isBlank(),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = ByteBoxText,
                     unfocusedTextColor = ByteBoxText,
@@ -94,27 +130,44 @@ fun LoginScreen(navController: NavController) {
                     focusedBorderColor = ByteBoxOutline,
                     focusedLabelColor = ByteBoxLabel,
                     unfocusedLabelColor = ByteBoxLabel,
-                    cursorColor = ByteBoxButton
+                    cursorColor = ByteBoxButton,
+                    errorContainerColor = ByteBoxNavBar,
+                    errorBorderColor = Color.Red
                 )
             )
 
-            Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                TextButton(onClick = { /*...*/ }) {
-                    Text(
-                        text = stringResource(R.string.login_forgot_password),
-                        color = ByteBoxButton,
-                        fontSize = 12.sp,
-                        fontFamily = SpaceGroteskFontFamily
-                    )
-                }
+            // Affichage de l'erreur si les champs sont vides
+            if (emptyFieldsError) {
+                Text(
+                    text = stringResource(R.string.login_error_empty),
+                    color = Color.Red,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(top = 8.dp),
+                    fontFamily = SpaceGroteskFontFamily
+                )
+            }
+
+            // Affichage de l'erreur de connexion si les identifiants sont incorrects
+            else if (isLoginError) {
+                Text(
+                    text = stringResource(R.string.login_error_incorrect),
+                    color = Color.Red,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(top = 8.dp),
+                    fontFamily = SpaceGroteskFontFamily
+                )
             }
 
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(
                 onClick = {
-                    navController.navigate(Screen.Home.route){
-                        popUpTo(Screen.Welcome.route) { inclusive = true }
+                    // Vérifier si les champs ne sont pas vides avant de connecter
+                    if (email.isBlank() || password.isBlank()) {
+                        emptyFieldsError = true
+                    } else {
+                        emptyFieldsError = false
+                        userViewModel.login(email, password)
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = ByteBoxButton),

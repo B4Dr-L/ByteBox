@@ -12,25 +12,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
-import com.example.bytebox.data.CartManager
-import com.example.bytebox.ui.theme.*
-import androidx.compose.ui.res.stringResource
 import com.example.bytebox.R
 import com.example.bytebox.navigation.Screen
-import com.example.bytebox.viewmodel.MainViewModel
+import com.example.bytebox.ui.theme.*
+import com.example.bytebox.data.viewmodels.CartViewModel
+import com.example.bytebox.data.viewmodels.ProductViewModel
 
 @Composable
 fun DetailScreen(
     navController: NavController,
     productId: Int,
-    viewModel: MainViewModel
+    productViewModel: ProductViewModel,
+    cartViewModel: CartViewModel
 ) {
-    val products by viewModel.products.observeAsState(initial = emptyList())
+    val products by productViewModel.products.observeAsState(initial = emptyList())
 
     val product = products.find { it.id == productId }
 
@@ -128,7 +129,7 @@ fun DetailScreen(
             if(product.inStock){
                 Button(
                     onClick = {
-                        CartManager.addToCart(product)
+                        cartViewModel.addToCart(product)
                         navController.navigate(Screen.Cart.route)
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = ByteBoxButton),

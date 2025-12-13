@@ -37,4 +37,18 @@
 
     <string name="welcome_slogan">Build. Code. Create.</string>
     <string name="welcome_get_started">Get Started</string>
+
+    <string name="title_products">Products</string>
+    <string name="title_cart">Cart</string>
+    <string name="title_details">Details</string>
+
+    <string name="home_no_products">There are no products</string>
+
+    <string name="login_error_empty">Email and Password cannot be empty</string>
+    <string name="login_error_incorrect">Incorrect email or password</string>
+
+    <string name="signup_error_name_empty">Name cannot be empty</string>
+    <string name="signup_error_email_invalid">Invalid email address</string>
+    <string name="signup_error_email_taken">Email already taken</string>
+    <string name="signup_error_password_policy">Password must be 8+ chars, with letter &amp; number</string>
 </resources>

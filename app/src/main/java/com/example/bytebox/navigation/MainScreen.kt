@@ -20,21 +20,30 @@ import com.example.bytebox.screens.LoginScreen
 import com.example.bytebox.screens.SignUpScreen
 import com.example.bytebox.screens.WelcomeScreen
 import com.example.bytebox.ui.theme.ByteBoxBackGround
-import com.example.bytebox.viewmodel.MainViewModel
+import com.example.bytebox.data.viewmodels.CartViewModel
+import com.example.bytebox.data.viewmodels.ProductViewModel
+import com.example.bytebox.data.viewmodels.UserViewModel
+import androidx.compose.ui.res.stringResource
+import com.example.bytebox.R
 
 @Composable
-fun MainScreen(viewModel: MainViewModel) {
+fun MainScreen(
+    productViewModel: ProductViewModel,
+    userViewModel: UserViewModel,
+    cartViewModel: CartViewModel
+) {
     val navController = rememberNavController()
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
     val topBarTitle = when {
-        currentRoute == Screen.Home.route -> "Products"
-        currentRoute == Screen.Cart.route -> "Cart"
-        currentRoute?.startsWith(Screen.Detail.route) == true -> "Details"
-        else -> "ByteBox"
+        currentRoute == Screen.Home.route -> stringResource(R.string.title_products)
+        currentRoute == Screen.Cart.route -> stringResource(R.string.title_cart)
+        currentRoute?.startsWith(Screen.Detail.route) == true -> stringResource(R.string.title_details)
+        else -> stringResource(R.string.app_name)
     }
+
     val topBarShowBackArrow = currentRoute == Screen.SignUp.route ||
             currentRoute?.startsWith(Screen.Detail.route) == true
 
@@ -58,18 +67,18 @@ fun MainScreen(viewModel: MainViewModel) {
                 WelcomeScreen(navController)
             }
             composable(Screen.Login.route) {
-                LoginScreen(navController)
+                LoginScreen(navController, userViewModel)
             }
             composable(Screen.SignUp.route) {
-                SignUpScreen(navController)
+                SignUpScreen(navController, userViewModel)
             }
 
             composable(Screen.Home.route) {
-                HomeScreen(navController,viewModel)
+                HomeScreen(navController, productViewModel)
             }
 
             composable(Screen.Cart.route) {
-                CartScreen(navController)
+                CartScreen(navController, cartViewModel)
             }
 
             composable(
@@ -80,8 +89,13 @@ fun MainScreen(viewModel: MainViewModel) {
                         defaultValue = -1
                     }
                 )
-            ) {
-                DetailScreen(navController, it.arguments?.getInt("productId") ?: -1,viewModel)
+            ) { backStackEntry ->
+                DetailScreen(
+                    navController,
+                    backStackEntry.arguments?.getInt("productId") ?: -1,
+                    productViewModel,
+                    cartViewModel
+                )
             }
         }
     }

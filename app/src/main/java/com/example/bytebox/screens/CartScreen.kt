@@ -1,6 +1,5 @@
 package com.example.bytebox.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -11,11 +10,12 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -24,15 +24,17 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.example.bytebox.R
-import com.example.bytebox.data.CartItem
-import com.example.bytebox.data.CartManager
+import com.example.bytebox.data.model.CartEntity
 import com.example.bytebox.ui.theme.*
+import com.example.bytebox.data.viewmodels.CartViewModel
 
 @Composable
-fun CartScreen(navController: NavController) {
-    val cartItems = CartManager.items
-    val subtotal = CartManager.calculateTotal()
-    val shipping = 100.0
+fun CartScreen(navController: NavController, cartViewModel: CartViewModel) {
+    val cartItems by cartViewModel.allCartItems.observeAsState(initial = emptyList())
+
+    // Calcul des totaux : sous-total, frais de port et total final
+    val subtotal = cartItems.sumOf { it.price * it.quantity }
+    val shipping = if (cartItems.isNotEmpty()) 100.0 else 0.0
     val total = subtotal + shipping
 
     Box(
@@ -40,6 +42,7 @@ fun CartScreen(navController: NavController) {
             .fillMaxSize()
             .background(ByteBoxBackGround)
     ) {
+        // Affichage conditionnel : Panier vide ou liste d'articles
         if (cartItems.isEmpty()) {
             Text(
                 text = stringResource(R.string.cart_empty_message),
@@ -54,8 +57,9 @@ fun CartScreen(navController: NavController) {
                     .padding(16.dp)
                     .verticalScroll(rememberScrollState())
             ) {
+                // Liste des articles du panier
                 cartItems.forEach { item ->
-                    CartRow(item)
+                    CartRow(item, cartViewModel)
                     Spacer(modifier = Modifier.height(12.dp))
                 }
 
@@ -70,6 +74,7 @@ fun CartScreen(navController: NavController) {
                 Spacer(modifier = Modifier.height(80.dp))
             }
 
+            // Bouton de paiement (Checkout)
             Button(
                 onClick = { /* Checkout Logic */ },
                 colors = ButtonDefaults.buttonColors(containerColor = ByteBoxButton),
@@ -87,7 +92,7 @@ fun CartScreen(navController: NavController) {
 }
 
 @Composable
-fun CartRow(item: CartItem) {
+fun CartRow(item: CartEntity, viewModel: CartViewModel) {
     Row(
         modifier = Modifier.fillMaxWidth().height(80.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -98,7 +103,7 @@ fun CartRow(item: CartItem) {
             modifier = Modifier.size(70.dp)
         ) {
             AsyncImage(
-                model = item.product.imageUrl,
+                model = item.imageUrl,
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize().padding(8.dp),
                 contentScale = ContentScale.Fit
@@ -109,7 +114,7 @@ fun CartRow(item: CartItem) {
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = item.product.name,
+                text = item.name,
                 color = ByteBoxText,
                 fontFamily = SpaceGroteskFontFamily,
                 maxLines = 1,
@@ -120,7 +125,7 @@ fun CartRow(item: CartItem) {
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilledIconButton(
-                    onClick = { CartManager.removeOne(item.product) },
+                    onClick = { viewModel.decreaseQuantity(item) },
                     modifier = Modifier.size(24.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(containerColor = ByteBoxNavBar)
                 ) {
@@ -136,7 +141,7 @@ fun CartRow(item: CartItem) {
                 )
 
                 FilledIconButton(
-                    onClick = { CartManager.addToCart(item.product) },
+                    onClick = { viewModel.increaseQuantity(item) },
                     modifier = Modifier.size(24.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(containerColor = ByteBoxNavBar)
                 ) {
@@ -145,7 +150,7 @@ fun CartRow(item: CartItem) {
             }
         }
         Text(
-            text = stringResource(R.string.price_with_currency, String.format("%,.2f",item.product.price * item.quantity)),
+            text = stringResource(R.string.price_with_currency, String.format("%,.2f", item.price * item.quantity)),
             color = ByteBoxText,
             fontFamily = SpaceGroteskFontFamily,
             fontWeight = FontWeight.Normal,
