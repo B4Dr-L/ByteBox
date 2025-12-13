@@ -11,9 +11,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.bytebox.data.Product
+import com.example.bytebox.data.model.Product
 import com.example.bytebox.ui.theme.*
 import androidx.compose.ui.res.stringResource
+import coil.compose.AsyncImage
 import com.example.bytebox.R
 
 @Composable
@@ -27,8 +28,8 @@ fun ProductCard(product: Product, onClick : () -> Unit) {
         )
     ) {
         Column(modifier = Modifier) {
-            Image(
-                painter = painterResource(id = product.imageRes),
+            AsyncImage(
+                model = product.imageUrl,
                 contentDescription = product.name,
                 contentScale = ContentScale.FillBounds,
                 modifier = Modifier.size(200.dp)

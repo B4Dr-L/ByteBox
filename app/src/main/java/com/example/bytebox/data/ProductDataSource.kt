@@ -1,8 +1,9 @@
 package com.example.bytebox.data
 
 import com.example.bytebox.R
+import com.example.bytebox.data.model.Product
 
-class ProductDataSource {
+/*class ProductDataSource {
     private val products = listOf(
         Product(
             id = 1,
@@ -64,3 +65,4 @@ class ProductDataSource {
         return products.find { it.id == productId }
     }
 }
+*/

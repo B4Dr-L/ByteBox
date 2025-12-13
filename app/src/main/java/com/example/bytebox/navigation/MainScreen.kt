@@ -20,9 +20,10 @@ import com.example.bytebox.screens.LoginScreen
 import com.example.bytebox.screens.SignUpScreen
 import com.example.bytebox.screens.WelcomeScreen
 import com.example.bytebox.ui.theme.ByteBoxBackGround
+import com.example.bytebox.viewmodel.MainViewModel
 
 @Composable
-fun MainScreen() {
+fun MainScreen(viewModel: MainViewModel) {
     val navController = rememberNavController()
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -64,7 +65,7 @@ fun MainScreen() {
             }
 
             composable(Screen.Home.route) {
-                HomeScreen(navController)
+                HomeScreen(navController,viewModel)
             }
 
             composable(Screen.Cart.route) {
@@ -80,7 +81,7 @@ fun MainScreen() {
                     }
                 )
             ) {
-                DetailScreen(navController, it.arguments?.getInt("productId") ?: -1)
+                DetailScreen(navController, it.arguments?.getInt("productId") ?: -1,viewModel)
             }
         }
     }

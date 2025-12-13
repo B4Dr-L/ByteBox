@@ -1,4 +1,4 @@
-package com.example.bytebox.data
+package com.example.bytebox.data.model
 
 import androidx.annotation.DrawableRes
 
@@ -7,7 +7,8 @@ data class Product(
     val name: String,
     val price: Double,
     val category: String,
-    @DrawableRes val imageRes: Int,
+    //@DrawableRes val imageRes: Int,
+    val imageUrl: String,
     val shortdesc: String,
     val inStock: Boolean,
     //variable nullable:

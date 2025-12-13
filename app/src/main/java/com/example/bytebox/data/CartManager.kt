@@ -1,6 +1,7 @@
 package com.example.bytebox.data
 
 import androidx.compose.runtime.mutableStateListOf
+import com.example.bytebox.data.model.Product
 
 object CartManager {
     private val Stateitems = mutableStateListOf<CartItem>()

@@ -1,36 +1,38 @@
 package com.example.bytebox.screens
 
-import android.util.Log
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import coil.compose.AsyncImage
 import com.example.bytebox.data.CartManager
-import com.example.bytebox.data.ProductDataSource
-import com.example.bytebox.navigation.Screen
 import com.example.bytebox.ui.theme.*
 import androidx.compose.ui.res.stringResource
 import com.example.bytebox.R
+import com.example.bytebox.navigation.Screen
+import com.example.bytebox.viewmodel.MainViewModel
 
 @Composable
-fun DetailScreen(navController: NavController, productId: Int) {
-    Log.d("DetailScreen" , "${productId}")
-    val product = remember(productId) {
-        ProductDataSource().loadProductById(productId)
-    }
+fun DetailScreen(
+    navController: NavController,
+    productId: Int,
+    viewModel: MainViewModel
+) {
+    val products by viewModel.products.observeAsState(initial = emptyList())
+
+    val product = products.find { it.id == productId }
 
     if (product != null) {
         Box(
@@ -60,8 +62,8 @@ fun DetailScreen(navController: NavController, productId: Int) {
                         .background(Color.White),
                     contentAlignment = Alignment.Center
                 ) {
-                    Image(
-                        painter = painterResource(id = product.imageRes),
+                    AsyncImage(
+                        model = product.imageUrl,
                         contentDescription = product.name,
                         modifier = Modifier.size(300.dp),
                         contentScale = ContentScale.FillWidth,

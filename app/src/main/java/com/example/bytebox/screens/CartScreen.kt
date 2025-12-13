@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import coil.compose.AsyncImage
 import com.example.bytebox.R
 import com.example.bytebox.data.CartItem
 import com.example.bytebox.data.CartManager
@@ -96,8 +97,8 @@ fun CartRow(item: CartItem) {
             colors = CardDefaults.cardColors(containerColor = Color.White),
             modifier = Modifier.size(70.dp)
         ) {
-            Image(
-                painter = painterResource(id = item.product.imageRes),
+            AsyncImage(
+                model = item.product.imageUrl,
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize().padding(8.dp),
                 contentScale = ContentScale.Fit
